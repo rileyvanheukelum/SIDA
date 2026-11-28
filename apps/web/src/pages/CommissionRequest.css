@@ -63,7 +63,7 @@
 .commission-field {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  margin-bottom: 8px;
 
   min-width: 0;
 }

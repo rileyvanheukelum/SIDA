@@ -121,6 +121,12 @@ export function Dashboard() {
   const [activeTab, setActiveTab] = useState<
     'commissions' | 'portfolio' | 'account' | 'members'
   >('commissions')
+  const [isRequestingPasswordChange, setIsRequestingPasswordChange] =
+    useState(false)
+  const [passwordChangeError, setPasswordChangeError] =
+    useState<string | null>(null)
+  const [passwordChangeSuccess, setPasswordChangeSuccess] =
+    useState<string | null>(null)
 
   useEffect(() => {
     async function loadWorks() {
@@ -311,6 +317,56 @@ export function Dashboard() {
       )
     } finally {
       setIsSavingProfile(false)
+    }
+  }
+
+  async function handleRequestPasswordChange() {
+    if (!accessToken) {
+      setPasswordChangeError(
+        'You must be logged in to request a password change.',
+      )
+      return
+    }
+
+    setIsRequestingPasswordChange(true)
+    setPasswordChangeError(null)
+    setPasswordChangeSuccess(null)
+
+    try {
+      const response = await fetch(
+        `${API_URL}/auth/request-password-change`,
+        {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+          },
+        },
+      )
+
+      const responseBody = await response.json().catch(() => null)
+
+      if (!response.ok) {
+        const message = Array.isArray(responseBody?.message)
+          ? responseBody.message.join(' ')
+          : responseBody?.message
+
+        throw new Error(
+          message || 'Unable to request a password change. Please try again.',
+        )
+      }
+
+      setPasswordChangeSuccess(
+        responseBody?.message ||
+          'A password reset link has been sent to your account email address.',
+      )
+    } catch (err) {
+      setPasswordChangeError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to request a password change. Please try again.',
+      )
+    } finally {
+      setIsRequestingPasswordChange(false)
     }
   }
 
@@ -1067,6 +1123,38 @@ export function Dashboard() {
                 </button>
               </div>
             </form>
+
+            <section className="dashboard-password-section">
+              <h2 className="type-subheading-1">Change Password</h2>
+
+              <p className="type-body-2 dashboard-section-description">
+                Request a secure password reset link. It will be sent to your account
+                email address: <strong>{member.email}</strong>.
+              </p>
+
+              {passwordChangeError && (
+                <div role="alert" className="dashboard-password-error type-body-2">
+                  {passwordChangeError}
+                </div>
+              )}
+
+              {passwordChangeSuccess && (
+                <div role="status" className="dashboard-password-success type-body-2">
+                  {passwordChangeSuccess}
+                </div>
+              )}
+
+              <button
+                type="button"
+                className="dashboard-primary-button"
+                onClick={handleRequestPasswordChange}
+                disabled={isRequestingPasswordChange}
+              >
+                {isRequestingPasswordChange
+                  ? 'Sending...'
+                  : 'Email Password Reset Link'}
+              </button>
+            </section>
           </div>
         )}
 

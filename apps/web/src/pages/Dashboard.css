@@ -542,7 +542,7 @@
   flex-direction: column;
 
   min-width: 0;
-  gap: 5px;
+  margin-bottom: 8px;
 }
 
 .dashboard-field > span {
@@ -760,6 +760,45 @@
 
   background-color: #e8f3eb;
   color: #245c35;
+}
+
+
+/* ==============================
+   PASSWORD CHANGE SECTION
+============================== */
+
+.dashboard-password-section {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--color-light-gray, #dedede);
+}
+
+.dashboard-password-section h2 {
+  margin: 0px;
+}
+
+.dashboard-password-section .dashboard-section-description {
+  margin-top: 4px;
+  margin-bottom: 12px;
+}
+
+.dashboard-password-error,
+.dashboard-password-success {
+  margin: 0 0 16px;
+  padding: 12px;
+  border-radius: 6px;
+}
+
+.dashboard-password-error {
+  color: #9b2929;
+  background-color: #fdf0f0;
+  border: 1px solid #e8bcbc;
+}
+
+.dashboard-password-success {
+  color: #276337;
+  background-color: #edf6ef;
+  border: 1px solid #b9d8bf;
 }
 
 
