@@ -33,37 +33,31 @@ export function Header() {
       ? member.profileImage
       : null
 
-  // Close leadership dropdowns when clicking outside the header menus.
   useEffect(() => {
+    function closeMenus() {
+      const menus =
+        headerRef.current?.querySelectorAll<HTMLDetailsElement>(
+          '.header-leadership-menu, .header-mobile-nav',
+        )
+
+      menus?.forEach((menu) => {
+        menu.open = false
+      })
+    }
+
     function handleOutsideClick(event: PointerEvent) {
       const target = event.target
 
       if (!(target instanceof Node)) return
-
-      const dropdowns =
-        headerRef.current?.querySelectorAll<HTMLDetailsElement>(
-          '.header-leadership-menu',
-        )
-
-      dropdowns?.forEach((dropdown) => {
-        if (!dropdown.contains(target)) {
-          dropdown.open = false
-        }
-      })
+      if (!headerRef.current?.contains(target)) {
+        closeMenus()
+      }
     }
 
-    // Allow Escape to close any open leadership dropdown.
     function handleEscape(event: KeyboardEvent) {
-      if (event.key !== 'Escape') return
-
-      const dropdowns =
-        headerRef.current?.querySelectorAll<HTMLDetailsElement>(
-          '.header-leadership-menu',
-        )
-
-      dropdowns?.forEach((dropdown) => {
-        dropdown.open = false
-      })
+      if (event.key === 'Escape') {
+        closeMenus()
+      }
     }
 
     document.addEventListener('pointerdown', handleOutsideClick)
@@ -145,53 +139,117 @@ export function Header() {
         {navLinks}
       </nav>
 
-      {/* MOBILE NAVIGATION */}
-      <details className="header-mobile-nav">
-        <summary>Menu</summary>
-
-        <nav aria-label="Mobile navigation">
-          {navLinks}
-        </nav>
-      </details>
-
+      
       {/* RIGHT ACCOUNT SECTION */}
       <div
         className={`header-account ${
           member ? 'is-authenticated' : 'is-logged-out'
         }`}
       >
-        {member ? (
-          <div className="header-account-actions">
-            <NavLink
-              to="/dashboard"
-              className={`header-profile-link ${
-                profileImage ? '' : 'header-profile-link-placeholder'
-              }`}
-              aria-label="Go to dashboard"
-              title="Dashboard"
-            >
-              {profileImage && (
-                <img
-                  src={profileImage}
-                  alt=""
-                  className="header-profile-image"
-                />
-              )}
-            </NavLink>
+        {/* TABLET / MOBILE NAVIGATION */}
+        <details className="header-mobile-nav">
+          <summary>Menu</summary>
 
-            <button
-              type="button"
-              onClick={logout}
-              className="header-button"
-            >
-              Log Out
-            </button>
-          </div>
-        ) : (
-          <NavLink to="/login" className="header-button">
-            Login
-          </NavLink>
-        )}
+          <nav aria-label="Mobile navigation">
+            {visibleNav.map(([to, label]) => (
+              <NavLink
+                key={to}
+                to={to}
+                end={to === '/'}
+                onClick={(event) => {
+                  const menu = event.currentTarget.closest(
+                    'details.header-mobile-nav',
+                  )
+
+                  if (menu instanceof HTMLDetailsElement) {
+                    menu.open = false
+                  }
+                }}
+                className={({ isActive }) =>
+                  `header-link ${isActive ? 'active' : ''}`
+                }
+              >
+                {label}
+              </NavLink>
+            ))}
+
+            {isLeadership && (
+              <>
+                <NavLink
+                  to="/leadership/moderation"
+                  onClick={(event) => {
+                    const menu = event.currentTarget.closest(
+                      'details.header-mobile-nav',
+                    )
+
+                    if (menu instanceof HTMLDetailsElement) {
+                      menu.open = false
+                    }
+                  }}
+                  className={({ isActive }) =>
+                    `header-link ${isActive ? 'active' : ''}`
+                  }
+                >
+                  Moderation
+                </NavLink>
+
+                <NavLink
+                  to="/leadership/commissions"
+                  onClick={(event) => {
+                    const menu = event.currentTarget.closest(
+                      'details.header-mobile-nav',
+                    )
+
+                    if (menu instanceof HTMLDetailsElement) {
+                      menu.open = false
+                    }
+                  }}
+                  className={({ isActive }) =>
+                    `header-link ${isActive ? 'active' : ''}`
+                  }
+                >
+                  Commissions
+                </NavLink>
+              </>
+            )}
+          </nav>
+        </details>
+
+        {/* ACCOUNT ACTIONS */}
+        <div className="header-account-actions">
+          {member ? (
+            <>
+              <NavLink
+                to="/dashboard"
+                className={`header-profile-link ${
+                  profileImage ? '' : 'header-profile-link-placeholder'
+                }`}
+                aria-label="Go to dashboard"
+                title="Dashboard"
+              >
+                {profileImage && (
+                  <img
+                    src={profileImage}
+                    alt=""
+                    className="header-profile-image"
+                  />
+                )}
+              </NavLink>
+
+              <button
+                type="button"
+                onClick={logout}
+                className="header-button"
+              >
+                Log Out
+              </button>
+            </>
+          ) : (
+            <NavLink to="/login" className="header-button">
+              Login
+            </NavLink>
+          )}
+        </div>
       </div>
     </header>
   )

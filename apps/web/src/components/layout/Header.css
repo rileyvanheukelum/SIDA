@@ -1,66 +1,68 @@
-/* ==============================
+/* =========================================
    HEADER CONTAINER
-============================== */
+========================================= */
 
 .site-header {
   position: relative;
+  z-index: 50;
+
   display: flex;
   align-items: center;
-  justify-content: center;
 
   width: 100%;
   min-height: 115px;
 
   background-color: var(--color-black);
-  z-index: 50;
 }
 
 
-/* ==============================
-   LEFT BRAND SECTION
-============================== */
+/* =========================================
+   BRAND SECTION
+========================================= */
 
 .header-brand {
-  position: absolute;
-  top: 0;
-  left: 0;
+  position: relative;
+  flex: 0 0 clamp(360px, 31.25vw, 600px);
 
-  width: 600px;
   height: 115px;
+  min-width: 0;
 }
 
 .header-shape {
   position: absolute;
   top: 0;
 
-  width: 300px;
-  height: 115px;
+  width: 50%;
+  height: 100%;
 
   border-radius: 0 100px 100px 0;
 }
 
 .header-shape-yellow {
-  left: 300px;
-  background-color: var(--color-yellow);
+  left: 50%;
   z-index: 1;
+
+  background-color: var(--color-yellow);
 }
 
 .header-shape-orange {
-  left: 150px;
-  background-color: var(--color-orange);
+  left: 25%;
   z-index: 2;
+
+  background-color: var(--color-orange);
 }
 
 .header-shape-red {
   left: 0;
-  background-color: var(--color-red);
   z-index: 3;
+
+  background-color: var(--color-red);
 }
 
 .header-logo {
   position: absolute;
   top: 50%;
-  left: 120px;
+  left: 20%;
   z-index: 4;
 
   transform: translateY(-50%);
@@ -71,21 +73,26 @@
   line-height: 1;
 
   text-decoration: none;
+  white-space: nowrap;
 }
 
 
-/* ==============================
+/* =========================================
    DESKTOP NAVIGATION
-============================== */
+========================================= */
 
 .header-nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 44px;
 
-  margin-left: 300px;
-  margin-right: 375px;
+  gap: clamp(18px, 2.3vw, 44px);
+  width: max-content;
+  max-width: calc(100% - 700px);
 }
 
 .header-link {
@@ -114,60 +121,39 @@
 }
 
 
-/* ==============================
-   LEADERSHIP DROPDOWN
-============================== */
+/* =========================================
+   SHARED DROPDOWN STYLING
+========================================= */
 
-.header-leadership-menu {
+.header-leadership-dropdown {
+  position: absolute;
+  top: calc(100% + 18px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.header-mobile-nav {
   position: relative;
 }
 
-.header-leadership-trigger {
-  cursor: pointer;
-  list-style: none;
-}
-
-.header-leadership-trigger::-webkit-details-marker {
-  display: none;
-}
-
-.header-dropdown-arrow {
-  display: inline-block;
-
-  width: 9px;
-  height: 9px;
-
-  margin-top: -5px;
-
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-
-  transform: rotate(45deg);
-  transition: transform 150ms ease;
-}
-
-.header-leadership-menu[open] .header-dropdown-arrow {
-  margin-top: 5px;
-  transform: rotate(225deg);
+.header-mobile-nav > nav {
+  position: absolute;
+  top: calc(100% + 25px);
+  right: -10px;
 }
 
 .header-leadership-dropdown {
   position: absolute;
   top: calc(100% + 18px);
   left: 50%;
+  z-index: 100;
 
   display: flex;
   flex-direction: column;
-  gap: 0;
 
   min-width: 190px;
 
-  background-color: var(--color-white);
-  border: 2px solid var(--color-navy-blue);
-  border-radius: 7px;
-
   transform: translateX(-50%);
-  z-index: 100;
 }
 
 .header-dropdown-link {
@@ -175,7 +161,7 @@
 
   padding: 12px 18px;
 
-  color: var(--color-black);
+  color: var(--color-white);
 
   font-family: var(--font-display);
   font-size: var(--text-body-2);
@@ -192,7 +178,7 @@
 .header-dropdown-link:hover,
 .header-dropdown-link.active {
   background-color: var(--color-yellow);
-  color: var(--color-navy-blue);
+  color: var(--color-black);
 }
 
 .header-dropdown-link.active {
@@ -200,9 +186,9 @@
 }
 
 
-/* ==============================
-   RIGHT ACCOUNT SECTION
-============================== */
+/* =========================================
+   ACCOUNT SECTION
+========================================= */
 
 .header-account {
   position: absolute;
@@ -211,11 +197,10 @@
 
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
 
   width: 375px;
-  height: 115px;
-
+  height: 100%;
   padding: 0 20px;
   gap: 28px;
 
@@ -226,15 +211,31 @@
 .header-account-actions {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 28px;
 }
 
+.header-account.is-logged-out {
+  flex-basis: 300px;
+  width: 250px;
 
-/* ==============================
+  justify-content: center;
+  padding: 0;
+}
+
+.header-account.is-authenticated {
+  flex-basis: 375px;
+  width: 275px;
+}
+
+
+/* =========================================
    PROFILE IMAGE
-============================== */
+========================================= */
 
 .header-profile-link {
+  position: relative;
+
   display: flex;
   flex: 0 0 82px;
   align-items: center;
@@ -244,8 +245,12 @@
   height: 82px;
 
   overflow: hidden;
+  isolation: isolate;
 
+  padding: 0;
+  border: none;
   border-radius: 50%;
+
   background-color: var(--color-light-gray);
 
   text-decoration: none;
@@ -266,39 +271,34 @@
 }
 
 .header-profile-image {
+  position: absolute;
+  inset: -1px;
+
   display: block;
 
-  width: 100%;
-  height: 100%;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+
+  max-width: none;
 
   object-fit: cover;
-}
+  object-position: center;
 
-
-/* PLACEHOLDER AVATAR */
-
-.header-avatar-placeholder {
-  position: relative;
-  display: block;
-
-  width: 100%;
-  height: 100%;
-
-  overflow: hidden;
   border-radius: 50%;
-
-  background-color: var(--color-light-gray);
 }
 
-.header-avatar-placeholder::before {
+
+/* PROFILE PLACEHOLDER */
+
+.header-profile-link-placeholder::before {
   content: '';
 
   position: absolute;
   top: 21%;
   left: 50%;
 
-  width: 26%;
-  height: 26%;
+  width: 28%;
+  height: 28%;
 
   border-radius: 50%;
   background-color: var(--color-white);
@@ -306,15 +306,15 @@
   transform: translateX(-50%);
 }
 
-.header-avatar-placeholder::after {
+.header-profile-link-placeholder::after {
   content: '';
 
   position: absolute;
   bottom: -8%;
   left: 50%;
 
-  width: 65%;
-  height: 48%;
+  width: 68%;
+  height: 50%;
 
   border-radius: 50% 50% 0 0;
   background-color: var(--color-white);
@@ -323,9 +323,9 @@
 }
 
 
-/* ==============================
+/* =========================================
    ACCOUNT BUTTON
-============================== */
+========================================= */
 
 .header-button {
   display: inline-flex;
@@ -366,90 +366,96 @@
 }
 
 
-/* ==============================
-   MOBILE NAVIGATION
-============================== */
+
+/* =========================================
+   TABLET NAVIGATION
+========================================= */
 
 .header-mobile-nav {
   display: none;
 }
 
 
-/* ==============================
-   RESPONSIVE LAYOUT
-============================== */
+/* =========================================
+   TABLET
+   601px - 1375px
+========================================= */
 
-@media (max-width: 1400px) {
+@media (max-width: 1375px) {
+
+  .site-header {
+    min-height: 100px;
+  }
+
+  /* BRAND */
+
   .header-brand {
-    width: 400px;
+    flex: 0 1 clamp(260px, 30vw, 400px);
+    height: 100px;
   }
 
   .header-shape {
-    width: 250px;
-  }
-
-  .header-shape-orange {
-    left: 125px;
-  }
-
-  .header-shape-yellow {
-    left: 250px;
+    border-radius: 0 85px 85px 0;
   }
 
   .header-logo {
-    left: 65px;
+    left: 8%;
+    font-size: clamp(30px, 3vw, 40px);
   }
 
-  .header-nav {
-    gap: 24px;
-    margin-left: 250px;
-    margin-right: 300px;
-  }
 
-  .header-account {
-    width: 300px;
-    gap: 16px;
-    padding: 0 16px;
-  }
-
-  .header-account-actions {
-    gap: 16px;
-  }
-
-  .header-profile-link {
-    flex-basis: 68px;
-    width: 68px;
-    height: 68px;
-  }
-
-  .header-button {
-    min-width: 110px;
-    font-size: var(--text-body-2);
-  }
-
-  .header-link {
-    font-size: var(--text-body-2);
-  }
-}
-
-
-/* ==============================
-   TABLET
-============================== */
-
-@media (max-width: 1000px) {
-  .site-header {
-    justify-content: flex-end;
-    padding-right: 220px;
-  }
+  /* DESKTOP NAVIGATION */
 
   .header-nav {
     display: none;
   }
 
+
+  /* =========================================
+     BLUE ACCOUNT / NAVIGATION SECTION
+  ========================================= */
+
+  .header-account {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: flex-end;
+
+    width: auto;
+    height: 100%;
+
+    padding: 0 20px 0 32px;
+    gap: 22px;
+  }
+
+  .header-account.is-authenticated {
+    flex: 0 0 auto;
+    width: auto;
+  }
+
+  .header-account.is-logged-out {
+    flex: 0 0 245px;
+    width: 245px;
+
+    justify-content: center;
+    padding: 0 20px;
+  }
+
+  .header-account-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+
+  /* =========================================
+     MOBILE NAVIGATION TRIGGER
+  ========================================= */
+
   .header-mobile-nav {
-    display: block;
     position: relative;
+    display: block;
 
     color: var(--color-white);
 
@@ -458,8 +464,13 @@
   }
 
   .header-mobile-nav > summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
     cursor: pointer;
     list-style: none;
+    white-space: nowrap;
   }
 
   .header-mobile-nav > summary::-webkit-details-marker {
@@ -467,73 +478,84 @@
   }
 
   .header-mobile-nav > summary::after {
-    content: '⌄';
-    margin-left: 8px;
+    content: '';
+
+    width: 9px;
+    height: 9px;
+
+    margin-top: -5px;
+
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+
+    transform: rotate(45deg);
+    transition: transform 150ms ease;
   }
 
   .header-mobile-nav[open] > summary::after {
-    content: '⌃';
+    margin-top: 5px;
+    transform: rotate(225deg);
   }
+
+
+  /* =========================================
+     NAVIGATION DROPDOWN
+  ========================================= */
 
   .header-mobile-nav > nav {
     position: absolute;
-    top: calc(100% + 15px);
-    right: 0;
+    top: calc(100% + 25px);
+    right: -10px;
+    z-index: 100;
 
     display: flex;
     flex-direction: column;
-    align-items: stretch;
-    gap: 16px;
 
-    min-width: 250px;
-    padding: 24px;
+    width: 270px;
+    max-width: calc(100vw - 24px);
 
-    background-color: var(--color-tan);
-    border: 2px solid var(--color-navy-blue);
+    padding: 12px 0;
+    gap: 0;
 
-    z-index: 100;
+    background-color: var(--color-navy-blue);
+    border: 2px solid var(--color-yellow);
+    border-radius: 7px;
+
+    box-shadow: 0 5px 18px rgb(0 0 0 / 25%);
   }
 
   .header-mobile-nav .header-link {
-    color: var(--color-black);
-    font-size: var(--text-body-1);
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    padding: 12px 18px;
+
+    color: var(--color-white);
+
+    font-size: var(--text-body-2);
+    text-decoration: none;
+
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .header-mobile-nav .header-link:hover {
+    background-color: rgb(255 255 255 / 10%);
+    opacity: 1;
   }
 
   .header-mobile-nav .header-link.active {
-    color: var(--color-navy-blue);
+    background-color: var(--color-yellow);
+    color: var(--color-black);
+    font-weight: var(--weight-bold);
   }
 
-  .header-mobile-nav .header-leadership-menu {
-    display: flex;
-    flex-direction: column;
-  }
 
-  .header-mobile-nav .header-leadership-dropdown {
-    position: static;
-
-    min-width: 0;
-    margin-top: 12px;
-
-    border: 1px solid var(--color-navy-blue);
-
-    transform: none;
-  }
-
-  .header-mobile-nav .header-dropdown-link {
-    font-size: var(--text-body-2);
-  }
-
-  .header-account {
-    width: 200px;
-    height: 115px;
-
-    padding: 0 12px;
-    gap: 8px;
-  }
-
-  .header-account-actions {
-    gap: 8px;
-  }
+  /* =========================================
+     PROFILE AND BUTTON
+  ========================================= */
 
   .header-profile-link {
     flex-basis: 56px;
@@ -543,280 +565,156 @@
 
   .header-button {
     min-width: 90px;
-    min-height: 48px;
+    min-height: 46px;
+
     padding: 8px 12px;
+
     font-size: var(--text-body-2);
   }
 }
 
 
-/* ==============================
+
+/* =========================================
    MOBILE
-============================== */
+   600px and below
+========================================= */
 
 @media (max-width: 600px) {
+
   .site-header {
-    min-height: 90px;
-    padding-right: 200px;
+    min-height: 82px;
   }
 
+
+  /* BRAND */
+
   .header-brand {
-    height: 90px;
-    width: 180px;
+    flex: 0 1 clamp(140px, 38vw, 230px);
+    height: 82px;
   }
 
   .header-shape {
-    height: 90px;
-    width: 140px;
-
-    border-radius: 0 75px 75px 0;
-  }
-
-  .header-shape-orange {
-    left: 55px;
-  }
-
-  .header-shape-yellow {
-    left: 110px;
+    border-radius: 0 65px 65px 0;
   }
 
   .header-logo {
-    left: 25px;
-    font-size: 36px;
+    left: 8%;
+    font-size: clamp(23px, 6vw, 30px);
   }
+
+
+  /* BLUE ACCOUNT SECTION */
+
+  .header-account {
+    height: 82px;
+    width: auto;
+
+    padding: 0 10px 0 22px;
+    gap: 12px;
+
+    border-radius: 55px 0 0 55px;
+  }
+
+  .header-account.is-authenticated,
+  .header-account.is-logged-out {
+    width: auto;
+  }
+
+  .header-account.is-logged-out {
+    flex-basis: 215px;
+    width: 150px;
+
+    padding: 0 12px 0 20px;
+  }
+
+
+  /* MENU */
 
   .header-mobile-nav {
     font-size: var(--text-body-2);
   }
 
+  .header-mobile-nav > summary {
+    gap: 6px;
+  }
+
   .header-mobile-nav > nav {
+    top: calc(100% + 20px);
     right: -8px;
-    min-width: 220px;
-    padding: 18px;
+
+    width: 250px;
   }
 
-  .header-account {
-    width: 190px;
-    height: 90px;
 
-    padding: 0 10px;
-    gap: 8px;
-  }
+  /* ACCOUNT ACTIONS */
 
   .header-account-actions {
     gap: 8px;
   }
 
   .header-profile-link {
-    flex-basis: 48px;
-    width: 48px;
-    height: 48px;
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
   }
 
   .header-button {
-    min-width: 78px;
-    min-height: 42px;
-    padding: 8px 10px;
-    font-size: 14px;
-  }
-}
+    min-width: 0;
+    min-height: 40px;
 
+    padding: 7px 9px;
 
-/* ==============================
-   SMALL MOBILE
-============================== */
-
-@media (max-width: 420px) {
-  .site-header {
-    padding-right: 165px;
-  }
-
-  .header-brand {
-    width: 145px;
-  }
-
-  .header-shape {
-    width: 115px;
-  }
-
-  .header-shape-orange {
-    left: 45px;
-  }
-
-  .header-shape-yellow {
-    left: 90px;
-  }
-
-  .header-logo {
-    left: 18px;
-    font-size: 32px;
-  }
-
-  .header-account {
-    width: 160px;
-    padding: 0 8px;
-    gap: 6px;
-  }
-
-  .header-account-actions {
-    gap: 6px;
-  }
-
-  .header-profile-link {
-    flex-basis: 42px;
-    width: 42px;
-    height: 42px;
-  }
-
-  .header-button {
-    min-width: 72px;
-    min-height: 38px;
-    padding: 6px 8px;
     font-size: 13px;
   }
 }
 
 
-/* ==============================
-   ACCOUNT SECTION WIDTHS
-============================== */
+/* =========================================
+   EXTRA SMALL MOBILE
+   380px and below
+========================================= */
 
-/* Logged out: restore the original compact account section. */
+@media (max-width: 380px) {
 
-.header-account.is-logged-out {
-  width: 300px;
-  justify-content: center;
-  padding: 0;
-  gap: 0;
-}
+  .header-brand {
+    flex-basis: 140px;
+  }
 
-/* Logged in: retain the expanded account section. */
+  .header-logo {
+    left: 8%;
+    font-size: 23px;
+  }
 
-.header-account.is-authenticated {
-  width: 375px;
-  justify-content: flex-start;
-  padding: 0 20px;
-  gap: 28px;
-}
+  .header-account {
+    padding: 0 7px 0 16px;
+    gap: 8px;
+  }
 
+  .header-account-actions {
+    gap: 5px;
+  }
 
-/* ==============================
-   PROFILE IMAGE FILL
-============================== */
+  .header-profile-link {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+  }
 
-.header-profile-link {
-  position: relative;
-  flex-shrink: 0;
+  .header-button {
+    min-height: 36px;
+    padding: 6px 7px;
+    font-size: 12px;
+  }
 
-  padding: 0;
-  border: none;
-  box-sizing: border-box;
+  .header-mobile-nav {
+    font-size: 13px;
+  }
 
-  isolation: isolate;
-  background-color: var(--color-light-gray);
-}
-
-.header-profile-image {
-  position: absolute;
-  inset: -1px;
-
-  display: block;
-
-  width: calc(100% + 2px);
-  height: calc(100% + 2px);
-  max-width: none;
-
-  object-fit: cover;
-  object-position: center;
-
-  border-radius: 50%;
-}
-
-
-/* ==============================
-   PROFILE PLACEHOLDER
-============================== */
-
-/* The placeholder is drawn directly on the profile link.
-   This avoids percentage-height issues with a nested span. */
-
-.header-profile-link-placeholder::before {
-  content: '';
-
-  position: absolute;
-  top: 21%;
-  left: 50%;
-
-  width: 28%;
-  height: 28%;
-
-  border-radius: 50%;
-  background-color: var(--color-white);
-
-  transform: translateX(-50%);
-}
-
-.header-profile-link-placeholder::after {
-  content: '';
-
-  position: absolute;
-  bottom: -8%;
-  left: 50%;
-
-  width: 68%;
-  height: 50%;
-
-  border-radius: 50% 50% 0 0;
-  background-color: var(--color-white);
-
-  transform: translateX(-50%);
-}
-
-
-/* ==============================
-   RESPONSIVE ACCOUNT WIDTHS
-============================== */
-
-@media (max-width: 1400px) {
   .header-account.is-logged-out {
-    width: 250px;
-  }
+    flex-basis: 195px;
+    width: 150px;
 
-  .header-account.is-authenticated {
-    width: 300px;
-  }
-}
-
-@media (max-width: 1000px) {
-  .header-account.is-logged-out {
-    width: 200px;
-    padding: 0;
-  }
-
-  .header-account.is-authenticated {
-    width: 200px;
-    padding: 0 12px;
-  }
-}
-
-@media (max-width: 600px) {
-  .header-account.is-logged-out {
-    width: 135px;
-  }
-
-  .header-account.is-authenticated {
-    width: 190px;
-    padding: 0 10px;
-  }
-}
-
-@media (max-width: 420px) {
-  .header-account.is-logged-out {
-    width: 135px;
-  }
-
-  .header-account.is-authenticated {
-    width: 160px;
-    padding: 0 8px;
+    padding: 0 8px 0 16px;
   }
 }
