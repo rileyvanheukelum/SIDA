@@ -77,9 +77,7 @@ export function CommissionRequest() {
         </h1>
 
         <p className="commission-description type-body-2">
-          Tell us what you need, when you need it, and what kind of creative
-          work you are looking for. Club leadership will review the request
-          and connect it with appropriate student artists.
+          Tell us what you need, when you need it, and what kind of creative work you are looking for. Club leadership will review the request and follow up to discuss the commission in more detail before connecting you with a student artist.
         </p>
       </header>
 

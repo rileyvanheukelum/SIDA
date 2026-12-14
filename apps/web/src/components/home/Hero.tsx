@@ -16,7 +16,7 @@ export function Hero() {
         </p>
 
         <h1 className="hero-title type-header">
-          Student talent,<br />
+          <span className="student-s">S</span>tudent talent,<br />
           real creative work.
         </h1>
 

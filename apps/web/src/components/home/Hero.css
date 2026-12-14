@@ -46,10 +46,14 @@
   margin: 0 0 12px;
   text-transform: uppercase;
 }
-
+  
 .hero-title {
   margin: 0;
   line-height: 0.95;
+}
+
+.student-s {
+  margin-right: 0.08em;
 }
 
 .hero-description {

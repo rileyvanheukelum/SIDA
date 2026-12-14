@@ -56,7 +56,7 @@ export function Discover() {
         </p>
 
         <h1 className="discover-title type-header">
-          Student work
+          <span className="student-s">S</span>tudent work
         </h1>
 
         <p className="discover-description type-body-2">
