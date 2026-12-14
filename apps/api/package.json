@@ -7,7 +7,8 @@
     "start": "nest start",
     "start:dev": "nest start --watch",
     "prisma:generate": "prisma generate",
-    "prisma:migrate": "prisma migrate dev"
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
     "@nestjs/common": "latest",
@@ -35,6 +36,8 @@
     "@types/node": "^26.6.3",
     "@types/passport-jwt": "^4.0.1",
     "@types/pg": "^8.23.1",
+    "dotenv": "^18.0.10",
+    "tsx": "^4.23.16",
     "typescript": "latest"
   }
 }
