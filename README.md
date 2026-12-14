@@ -1,68 +1,329 @@
-# SIDA Club Website Starter
+# SIDA Club Website
 
-Full-stack starter for the Student Independent Designers and Artists (SIDA) club.
+A full-stack website for the Student Independent Designers and Artists (SIDA) club.
 
-## Stack
+The project provides public club pages, member profiles, work submission and moderation, commission requests, account invitations, password recovery, and leadership management tools.
 
-- Frontend: React + TypeScript + Vite + React Router + Tailwind CSS v4
-- Backend: NestJS + TypeScript
-- Database: PostgreSQL + Prisma
-- Authentication: JWT sessions, Leadership roles, and email account invitations; uploads are planned.
+## Features
 
-## Project structure
+### Public
+
+- Club homepage
+- Artist/member directory and profiles
+- Discover approved artwork
+- Commission request submission
+- Member login
+- Account setup and password reset
+
+### Members
+
+- Personal dashboard
+- Profile editing
+- Artwork submission
+- Submission status tracking
+- Review notes
+- Assigned commission viewing
+- Password change requests
+
+### Leadership
+
+- Member invitations and account management
+- Work approval and denial
+- Artwork moderation history
+- Commission management
+- Member assignment to commissions
+- Commission status updates
+- Member and leadership role management
+
+## Technology Stack
+
+### Frontend
+
+- React
+- TypeScript
+- Vite
+- React Router
+- Tailwind CSS
+- Plain CSS component styles
+
+### Backend
+
+- NestJS
+- TypeScript
+- Prisma ORM
+- PostgreSQL
+- JWT authentication
+- Passport JWT
+- Resend or console email delivery
+
+## Project Structure
 
 ```text
-sida-club/
-├─ apps/
-│  ├─ web/   # public/member/leadership React application
-│  └─ api/   # NestJS REST API
-└─ README.md
+SIDA/
+├── apps/
+│   ├── api/                 # NestJS API
+│   │   ├── prisma/          # Database schema and migrations
+│   │   └── src/
+│   │       ├── auth/        # Login, invitations, password reset
+│   │       ├── commissions/ # Commission requests and assignments
+│   │       ├── email/       # Email delivery
+│   │       ├── members/     # Member management
+│   │       ├── moderation/  # Artwork review workflow
+│   │       ├── prisma/      # Database client
+│   │       └── works/       # Artwork submission and discovery
+│   └── web/                 # React frontend
+│       └── src/
+│           ├── auth/        # Authentication context and route guards
+│           ├── components/  # Shared layout and artwork components
+│           ├── config/      # API configuration
+│           ├── pages/       # Application pages
+│           └── styles/      # Global styles and design tokens
+├── docker-compose.yml       # Local PostgreSQL database
+└── README.md
 ```
 
-## Frontend setup
+## Prerequisites
+
+- Node.js 20 or newer
+- npm
+- Docker Desktop, or a local PostgreSQL installation
+- A Resend account for production email delivery
+
+## Quick Start
+
+### 1. Start PostgreSQL
+
+From the repository root:
 
 ```bash
-cd apps/web
-npm install
-npm run dev
+docker compose up -d
 ```
 
-The frontend currently uses mock data so the pages can be designed before the database/API is connected.
+This starts PostgreSQL 17 on `localhost:5432` with:
 
-## Backend setup
+- Database: `sida`
+- Username: `postgres`
+- Password: `password`
 
-Use Node.js 20+.
+### 2. Configure the API
 
 ```bash
 cd apps/api
-npm install
-cp .env.example .env
+npm ci
+Copy-Item .env.example .env
+```
+
+Update `apps/api/.env` as needed:
+
+```env
+DATABASE_URL="postgresql://postgres:password@localhost:5432/sida"
+JWT_SECRET="replace-with-a-long-random-secret"
+PORT=3000
+WEB_ORIGIN="http://localhost:5173"
+
+EMAIL_MODE="console"
+RESEND_API_KEY=""
+EMAIL_FROM=""
+```
+
+For production email delivery, set:
+
+```env
+EMAIL_MODE="resend"
+RESEND_API_KEY="your-resend-api-key"
+EMAIL_FROM="SIDA <noreply@example.com>"
+```
+
+`EMAIL_FROM` must use a verified sender or domain.
+
+### 3. Initialize the database
+
+```bash
+cd apps/api
+npm run prisma:generate
+npm run prisma:migrate
+```
+
+### 4. Start the API
+
+```bash
+cd apps/api
 npm run start:dev
 ```
 
-The API health endpoint is available at `http://localhost:3000/api/health`.
-Leadership account invitations use Resend. Set `RESEND_API_KEY` and a verified
-sender address in `EMAIL_FROM` in `apps/api/.env`; the invitation link uses
-`WEB_ORIGIN` and expires after 24 hours.
+The API is available at `http://localhost:3000/api`.
+
+Verify it with:
+
+```text
+http://localhost:3000/api/health
+```
+
+### 5. Start the frontend
+
+Open a second terminal:
+
+```bash
+cd apps/web
+npm ci
+npm run dev
+```
+
+Open `http://localhost:5173`.
+
+## Environment Variables
+
+### API
+
+| Variable | Description | Default |
+|---|---|---|
+| `DATABASE_URL` | PostgreSQL connection string | Required |
+| `JWT_SECRET` | Secret used to sign access tokens | Required |
+| `PORT` | API port | `3000` |
+| `WEB_ORIGIN` | Allowed frontend origin | `http://localhost:5173` |
+| `EMAIL_MODE` | Email provider mode: `console` or `resend` | `console` |
+| `RESEND_API_KEY` | Resend API key | Empty |
+| `EMAIL_FROM` | Sender address used for email | Empty |
+
+### Frontend
+
+| Variable | Description | Default |
+|---|---|---|
+| `VITE_API_URL` | API base URL | `http://localhost:3000/api` |
+
+Create `apps/web/.env.local` to override the API URL:
+
+```env
+VITE_API_URL=http://localhost:3000/api
+```
+
+## Available Scripts
+
+### Frontend
+
+```bash
+npm run dev
+npm run build
+npm run preview
+```
+
+### API
+
+```bash
+npm run start
+npm run start:dev
+npm run build
+npm run prisma:generate
+npm run prisma:migrate
+```
+
+## Main Application Routes
+
+| Route | Access | Purpose |
+|---|---|---|
+| `/` | Public | Homepage |
+| `/discover` | Public | Browse approved artwork |
+| `/members` | Public | Member directory |
+| `/members/:memberId` | Public | Member profile |
+| `/commission` | Public | Submit a commission request |
+| `/login` | Public | Sign in |
+| `/setup-account` | Public | Accept an invitation |
+| `/reset-password` | Public | Reset a password |
+| `/dashboard` | Authenticated | Member dashboard |
+| `/leadership/moderation` | Leadership | Review artwork |
+| `/leadership/commissions` | Leadership | Manage commissions |
+| `/leadership/members/new` | Leadership | Invite a member |
+
+## API Overview
+
+| Resource | Main endpoints |
+|---|---|
+| Health | `GET /api/health` |
+| Authentication | `POST /api/auth/login`, `GET /api/auth/me` |
+| Invitations | `POST /api/auth/accept-invitation` |
+| Passwords | `POST /api/auth/forgot-password`, `POST /api/auth/reset-password` |
+| Members | `/api/members` |
+| Works | `/api/works` |
+| Moderation | `/api/moderation` |
+| Commissions | `/api/commissions` |
+
+The API uses class-validator to reject unapproved request properties and applies throttling to API requests.
 
 ## Database
 
-After PostgreSQL is available and `DATABASE_URL` is configured:
+Prisma manages the PostgreSQL schema and migrations.
+
+The primary models are:
+
+- `Member`
+- `Work`
+- `CommissionRequest`
+- `CommissionAssignment`
+- `Comment`
+
+Stop the local database with:
+
+```bash
+docker compose down
+```
+
+Remove the database volume to reset all local data:
+
+```bash
+docker compose down -v
+```
+
+## Development Notes
+
+- Store JWT secrets and database credentials in environment variables, never in source control.
+- Use `EMAIL_MODE=console` for local account setup and password-reset testing.
+- Generate a strong random `JWT_SECRET` for shared or deployed environments.
+- Artwork currently uses media URL fields and thumbnail URL fields; large file uploads should use object storage instead of PostgreSQL.
+- The frontend and API both run locally in separate terminals.
+
+## Production Build
+
+Build the frontend:
+
+```bash
+cd apps/web
+npm run build
+```
+
+Build the API:
 
 ```bash
 cd apps/api
-npx prisma generate
-npx prisma migrate dev --name init
+npm run build
 ```
 
-## Important implementation order
+Deploy the database migrations before starting the API:
 
-1. Finish public pages and responsive layout.
-2. Add PostgreSQL/Prisma repositories and seed data.
-3. Expand authentication and role-based access (`MEMBER`, `LEADERSHIP`).
-4. Add secure media uploads using object storage rather than storing large files in PostgreSQL.
-5. Add member work submission/review workflow.
-6. Add commission request storage and leadership assignment/status workflow.
-7. Add comments/recommendations only after the core workflow is stable.
+```bash
+cd apps/api
+npx prisma migrate deploy
+```
 
-Do not put passwords, session secrets, or database credentials in source control.
+## Troubleshooting
+
+### Port already in use
+
+Update `PORT` in `apps/api/.env`, or stop the process using port 3000.
+
+The frontend is configured for port 5173 by default.
+
+### Database connection fails
+
+Confirm Docker is running:
+
+```bash
+docker compose ps
+```
+
+Then verify that `DATABASE_URL` matches the PostgreSQL container credentials.
+
+### Invitation or password emails do not arrive
+
+For local development, leave `EMAIL_MODE=console`. Email links and delivery details will be logged by the API.
+
+For real email delivery, verify `RESEND_API_KEY`, `EMAIL_FROM`, and your Resend domain.
