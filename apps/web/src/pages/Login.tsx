@@ -112,7 +112,7 @@ export function Login() {
         </p>
 
         <h1 className="login-title type-header">
-          {showForgotPassword ? 'Reset Password' : 'Member Login'}
+          {showForgotPassword ? 'Reset Password' : 'Member login'}
         </h1>
 
         <p className="login-description type-body-2">

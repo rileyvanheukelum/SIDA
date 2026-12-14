@@ -60,7 +60,7 @@
   --font-display: 'Creato Display', sans-serif;
 
 
-  /* FONT SIZES */
+  /* FONT SIZES - DESKTOP DEFAULTS */
 
   --text-header: 96px;
 
@@ -75,11 +75,20 @@
   --text-italic-label: 16px;
 
 
+  /* LINE HEIGHTS */
+
+  --line-height-heading: 1.15;
+  --line-height-subheading: 1.25;
+  --line-height-body: 1.5;
+  --line-height-label: 1.4;
+
+
   /* FONT WEIGHTS */
 
   --weight-regular: 400;
   --weight-bold: 700;
 }
+
 
 
 /* ==============================
@@ -90,42 +99,49 @@
   font-family: var(--font-header);
   font-size: var(--text-header);
   font-weight: var(--weight-regular);
+  line-height: var(--line-height-heading);
 }
 
 .type-subheading-1 {
   font-family: var(--font-display);
   font-size: var(--text-subheading-1);
   font-weight: var(--weight-bold);
+  line-height: var(--line-height-subheading);
 }
 
 .type-subheading-2 {
   font-family: var(--font-display);
   font-size: var(--text-subheading-2);
   font-weight: var(--weight-bold);
+  line-height: var(--line-height-subheading);
 }
 
 .type-subheading-3 {
   font-family: var(--font-display);
   font-size: var(--text-subheading-3);
   font-weight: var(--weight-bold);
+  line-height: var(--line-height-subheading);
 }
 
 .type-subheading-4 {
   font-family: var(--font-display);
   font-size: var(--text-subheading-4);
   font-weight: var(--weight-bold);
+  line-height: var(--line-height-subheading);
 }
 
 .type-body-1 {
   font-family: var(--font-display);
   font-size: var(--text-body-1);
   font-weight: var(--weight-regular);
+  line-height: var(--line-height-body);
 }
 
 .type-body-2 {
   font-family: var(--font-display);
   font-size: var(--text-body-2);
   font-weight: var(--weight-regular);
+  line-height: var(--line-height-body);
 }
 
 .type-italic-label {
@@ -133,4 +149,47 @@
   font-size: var(--text-italic-label);
   font-weight: var(--weight-regular);
   font-style: italic;
+  line-height: var(--line-height-label);
+}
+
+
+/* ==============================
+   RESPONSIVE TYPOGRAPHY
+============================== */
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+  :root {
+    --text-header: 72px;
+
+    --text-subheading-1: 34px;
+    --text-subheading-2: 22px;
+    --text-subheading-3: 19px;
+    --text-subheading-4: 15px;
+
+    --text-body-1: 18px;
+    --text-body-2: 15px;
+
+    --text-italic-label: 15px;
+  }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  :root {
+    --text-header: 48px;
+
+    --text-subheading-1: 28px;
+    --text-subheading-2: 20px;
+    --text-subheading-3: 18px;
+    --text-subheading-4: 14px;
+
+    --text-body-1: 16px;
+    --text-body-2: 14px;
+
+    --text-italic-label: 14px;
+  }
 }
