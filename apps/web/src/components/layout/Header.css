@@ -125,40 +125,57 @@
    SHARED DROPDOWN STYLING
 ========================================= */
 
-.header-leadership-dropdown {
-  position: absolute;
-  top: calc(100% + 18px);
-  left: 50%;
-  transform: translateX(-50%);
-}
-
+.header-leadership-menu,
 .header-mobile-nav {
   position: relative;
 }
 
+/* DROPDOWN CONTAINERS */
+
+.header-leadership-dropdown,
 .header-mobile-nav > nav {
   position: absolute;
-  top: calc(100% + 25px);
-  right: -10px;
-}
-
-.header-leadership-dropdown {
-  position: absolute;
-  top: calc(100% + 18px);
-  left: 50%;
   z-index: 100;
 
   display: flex;
   flex-direction: column;
 
-  min-width: 190px;
+  width: 270px;
+  max-width: calc(100vw - 24px);
 
+  padding: 12px 0;
+  gap: 0;
+
+  background-color: var(--color-navy-blue);
+  border: 2px solid var(--color-yellow);
+  border-radius: 7px;
+
+  box-shadow: 0 5px 18px rgb(0 0 0 / 25%);
+}
+
+/* DESKTOP LEADERSHIP DROPDOWN */
+
+.header-leadership-dropdown {
+  top: calc(100% + 18px);
+  left: 50%;
   transform: translateX(-50%);
 }
 
-.header-dropdown-link {
-  display: block;
+/* TABLET / MOBILE DROPDOWN */
 
+.header-mobile-nav > nav {
+  top: calc(100% + 25px);
+  right: -10px;
+}
+
+/* DROPDOWN LINKS */
+
+.header-dropdown-link,
+.header-mobile-nav .header-link {
+  display: flex;
+  align-items: center;
+
+  width: 100%;
   padding: 12px 18px;
 
   color: var(--color-white);
@@ -175,13 +192,21 @@
     color 150ms ease;
 }
 
+/* HOVER STATES */
+
 .header-dropdown-link:hover,
-.header-dropdown-link.active {
-  background-color: var(--color-yellow);
-  color: var(--color-black);
+.header-mobile-nav .header-link:hover {
+  background-color: rgb(255 255 255 / 10%);
+  color: var(--color-white);
+  opacity: 1;
 }
 
-.header-dropdown-link.active {
+/* ACTIVE STATES */
+
+.header-dropdown-link.active,
+.header-mobile-nav .header-link.active {
+  background-color: var(--color-yellow);
+  color: var(--color-black);
   font-weight: var(--weight-bold);
 }
 
@@ -447,56 +472,6 @@
     justify-content: center;
     gap: 12px;
   }
-
-
-  /* =========================================
-     MOBILE NAVIGATION TRIGGER
-  ========================================= */
-
-  .header-mobile-nav {
-    position: relative;
-    display: block;
-
-    color: var(--color-white);
-
-    font-family: var(--font-display);
-    font-size: var(--text-body-1);
-  }
-
-  .header-mobile-nav > summary {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-
-    cursor: pointer;
-    list-style: none;
-    white-space: nowrap;
-  }
-
-  .header-mobile-nav > summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .header-mobile-nav > summary::after {
-    content: '';
-
-    width: 9px;
-    height: 9px;
-
-    margin-top: -5px;
-
-    border-right: 2px solid currentColor;
-    border-bottom: 2px solid currentColor;
-
-    transform: rotate(45deg);
-    transition: transform 150ms ease;
-  }
-
-  .header-mobile-nav[open] > summary::after {
-    margin-top: 5px;
-    transform: rotate(225deg);
-  }
-
 
   /* =========================================
      NAVIGATION DROPDOWN

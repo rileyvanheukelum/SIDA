@@ -100,6 +100,15 @@ export function Header() {
           <div className="header-leadership-dropdown">
             <NavLink
               to="/leadership/moderation"
+              onClick={(event) => {
+                const menu = event.currentTarget.closest(
+                  'details.header-leadership-menu',
+                )
+
+                if (menu instanceof HTMLDetailsElement) {
+                  menu.open = false
+                }
+              }}
               className={({ isActive }) =>
                 `header-dropdown-link ${isActive ? 'active' : ''}`
               }
@@ -109,6 +118,15 @@ export function Header() {
 
             <NavLink
               to="/leadership/commissions"
+              onClick={(event) => {
+                const menu = event.currentTarget.closest(
+                  'details.header-leadership-menu',
+                )
+
+                if (menu instanceof HTMLDetailsElement) {
+                  menu.open = false
+                }
+              }}
               className={({ isActive }) =>
                 `header-dropdown-link ${isActive ? 'active' : ''}`
               }

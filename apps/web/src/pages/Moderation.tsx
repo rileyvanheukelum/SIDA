@@ -248,7 +248,7 @@ export function Moderation() {
                             </p>
 
                             <div className="moderation-meta">
-                              <span><strong>Submitted By:</strong> {work.member.name}</span>
+                              <span><strong>Submitted By:</strong> {work.member.name} on {formatDate(work.createdAt)}</span>
                               <span><strong>Email:</strong> {work.member.email}</span>
                             </div>
 
@@ -268,9 +268,6 @@ export function Moderation() {
                                   disabled={processingId !== null}
                                 />
                               </label>
-                              <span className="moderation-submission-date">
-                                <strong>Submission Date:</strong> {formatDate(work.createdAt)}
-                              </span>
                             </div>
 
                             {work.commissionRequest && (
